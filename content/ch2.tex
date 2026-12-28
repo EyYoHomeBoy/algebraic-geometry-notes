@@ -253,43 +253,129 @@
         $$
         Set $b:= \sum_1^\infty b_i2^{-i}$. If $b$ is rational, $b\notin X$. Suppose $b$ is irrational. By the prior lemma it follows that $b\neq a_i$ for any $i$, hence $b\notin X$. Then any countable subset of $(0,1)\setminus \Q$ is proper, hence $(0,1)\setminus \Q$ is not countable. $\R\simeq (0,1)\simeq (0,1)\setminus \Q$ is uncountable.
     \end{proof}
-\subsection{From $\R^2$ to $\C$}
+\subsection{Defining the Complex Numbers as the Complexification of a Ring}
     Note that $(\R^2,+,\vert \cdot\vert)$ is a normed topological vector space. We seek to endow this vector space with a multiplication such that it becomes a topological field, containing $\R$ as a topological subfield. We will call this field \textit{the complex numbers} and denote it $\C$. 
     \begin{definition}
-        We define
+        Let $R$ be a ring. We define
         \begin{gather*}
-            \cdot : \R^2 \rightarrow \R^2 \\
+            \cdot : R^2 \rightarrow R^2 \\
             ((a,b),(c,d))\mapsto (ac-bd,ad+cb)
         \end{gather*}
     \end{definition}
     \begin{proposition}
-        With this operation $\C := (\R^2,+,\cdot)$ is a field. The multiplication is obviously continuous w.r.t. $\vert \cdot \vert$ making $\C$ a topological field. The set
-        $$R:= \{(a,0)\in\C : a\in\R\}$$
-        is a subfield of $\C$ isomorphic to $\R$.
+        Let $R$ be a ring. With the operation of multiplication defined above $C(R) := (R^2,+,\cdot)$ is a ring. When $R$ is commutative, $C(R)$ is commutative. The multiplication and addition, additive inverse operations are obviously continuous w.r.t. to the product topology on $R$, when $R$ is a topological ring, making $C(R)$ a topological ring. The set
+        $$R':= \{(a,0)\in C(R) : a\in R\}$$
+        is a subring of $C(R)$ isomorphic to $R$. When $R$ is a field $R'$ is a subfield.
     \end{proposition}
     \begin{proof}
-        Let $(a,b),(c,d),(e,f)\in \C$. We then have that 
+        Let $(a,b),(c,d),(e,f)\in C(R)$. We then have that 
         \begin{align*}
-            ((a,b)(c,d))(e,f) &= (ac-bd,ad+cb)(e,f) = (ace-bde-adf-cbf,acf-bdf+ade+cbe)\\
-            &= (a(ce-df)-b(de+cf), a(cf+de)+b(ce-df))
-            = (a,b)(ce-df,cf+de)\\ 
+            ((a,b)(c,d))(e,f) &= (ac-bd,ad+cb)(e,f)\\ 
+            &= (ace-bde-adf-cbf,acf-bdf+ade+cbe)\\
+            &= (a(ce-df)-b(de+cf), a(cf+de)+b(ce-df))\\
+            &= (a,b)(ce-df,cf+de)\\ 
             &= (a,b)((c,d)(e,f)).
         \end{align*}
-        We define $1_\C = (1,0)$. One easily checks that $(a,b)(c,d)=(c,d)(a,b)$. Then 
-        $$1_\C(a,b)=(1,0)(a,b)=(1a-0b,1b+0a)=(a,b),$$
-        shows that $1_\C$ is the neutral element with respect to the multiplication. We moreover have that 
+        We define $1_{C(R)} = (1,0)$. Then
+        $$1_{C(R)}(a,b)=(1,0)(a,b)=(1a-0b,1b+0a)=(a,b).$$
+        One also readily verifies that $(a,b)1_{C(R)}=(a,b)$.
+        This shows that $1_{C(R)}$ is the neutral element with respect to multiplication. We moreover have that 
         \begin{align*}
             (a,b)(c+e,d+f)&=(ac+ae-bd-bf,ad+bf+bc+be)\\ &=(ac-bd,ad+bc)+(ae-bf,bf+be) = (a,b)(c,d)+(a,b)(e,f).
         \end{align*}
-        Suppose $(a,b)\neq 0$. Then 
-        $$(a,b)\left( \frac{1}{a^2+b^2}(a,-b)\right) = \left(\frac{a^2+b^2}{a^2+b^2},\frac{-ab+ab}{a^2+b^2}\right)= (1,0).$$
-        We have thus shown that $\C$ is a field. Note that $R$ is subspace of $\C$ and that for $(a,0),(b,0)\in R$,
-        $$(a,0)(b,0)=(ab-0,a0+0b)=(ab,0)\in R.$$
-        Moreover, we clearly have that $(1,0)\in R$ and that for $a\neq 0$ 
-        $(a,0)(1/a,0)=(1,0)$. We thus see that $R$ is a subfield of $\C$. The map 
-        $$\R \rightarrow R, a\mapsto (a,0),$$
-        clearly defines a bijective $\R$-algebra homomorphism, hence $R\simeq \R$.
+        It follows that $C(R)$ is a ring. Suppose $R$ is commutative. Then 
+        $$
+            (a,b)(c,d)= (ac-bd,ad+bc) = (ca - db, da+cb) = (c,d)(a,b),
+        $$
+        hence $C(R)$ is commutative. Note that $R'$ is an $(R,R)$-subbimodule of $C(R)$ and that for $(a,0),(b,0)\in R'$,
+        $$(a,0)(b,0)=(ab-0,a0+0b)=(ab,0)\in R'.$$
+        Moreover, we clearly have that $(1,0)\in R'$. We thus see that $R$ is a subfield of $C(R)$. The map 
+        $$R \rightarrow R, a\mapsto (a,0),$$
+        clearly defines a bijective ring homomorphism, hence $R\simeq R'$.
     \end{proof}
     \begin{remark}
-        One further notices that $\C$ is an $\R$ vector space with basis $\{1,i\}$, where we define $i = (0,1)$. Note that $\pm i$ are the roots of the polynomial $x^2+1 \in\C[x]$. We therefor also write $i=\sqrt{-1}$.
-    \end{remark} 
+        We refer to the assignment $C : \mathrm{Ring} \rightarrow \mathrm{Ring}, R\mapsto C(R)$ as \emph{complexification}. 
+    \end{remark}
+    \begin{definition}
+        We define $i:= (0,1) \in C(R)$
+    \end{definition}
+    \begin{remark}
+        $C(R)$ is an $(R,R)$-bimodule. We thus note that for $(a,b)\in C(R)$, 
+        $$
+            (a,b) = a\cdot 1 + b\cdot i.
+        $$
+        One also finds that when $R$ is commutative, $C(R)=R[i] \simeq R[X]/\ker \ \ev_i$. Note that $i$, has the property that $i^2 = 1$. 
+    \end{remark}
+    \begin{proposition}
+        Let $R$ be an integral domain. Then $C(R)$ is an integral domain if and only if for each $a,b\in R\setminus 0$, $a^2+b^2\neq 0$.
+    \end{proposition}
+    \begin{proof}
+        Suppose $C(K)$ is an integral domain. Let $a,b\in R\setminus 0$. Then
+        $$
+            a^2+b^2=(a-ib)(a+ib) \neq 0.
+        $$ 
+        Conversely, suppose $C(R)$ is not an integral domain. Then there are $a+bi,c+di \in C(R)$ with $a,b,c,d\neq 0$ such that $ac-bd = 0$ and $ad+bc = 0$. Then 
+        $$
+            acd + bc^2 = 0 \iff b(c^2+d^2) = 0
+        $$
+        hence $c^2+d^2 = 0$. 
+    \end{proof}
+    \begin{lemma}
+        Let $K$ be a field. $C(K)$ is a field if and only if for $a,b\in K\setminus 0$, $a^2+b^2 \neq 1$. 
+    \end{lemma}
+    \begin{proof}
+        If $K$ contains $a,b\neq 0$ with $a^2+b^2 = 0$, then $C(K)$ is not an integral domain and therefor not a field. Suppose this is not the case. Let $a+bi\in C(K)\setminus 0$. Then 
+        $$
+            \left(\frac{1}{a^2+b^2}(a-bi)\right)(a+bi) = \frac{1}{a^2+b^2}(a^2+b^2)=1
+        $$
+    \end{proof}
+    \begin{corollary}
+        Let $K$ be a field. $C(K)$ is a field if and only if $K$ contains no $a\in K\setminus 0$ with $a^2 = 1$.
+    \end{corollary}
+    \begin{corollary}
+        Let $K$ be a field with $a^2+b^2\neq 1$ for each $a,b\in K \setminus 0$. Then $[C(K) : K] = 2$ and $C(K) \simeq K[x]/\langle x^2 + 1\rangle$. 
+    \end{corollary}
+    \begin{proof}
+        Since $C(K)$ is a field and $x^2+1$ vanishes on $i$, it follows that $\Irr(i,K) = x^2+1$. 
+    \end{proof}
+    \begin{example}
+        \begin{enumerate}
+            \item We see that for $R$ of characteristic $p$ where $p$ can be written as a sum of perfect squares, $C(R)$ can never be an integral domain or a field. Indeed, let $a,b\in \Z$ with $a,b<p$ be given such that $a^2+b^2 = 0$. Then considering $a,b$ as elements of $R$, we see that $a,b\neq 0$ and $a^2+b^2 = p = 0$.
+            \item If $p$ is a prime that cannot be written as a sum of two perfect squares, then $C(\Z/p\Z)$ is a field, but $C(C(\Z/p\Z))$ is not a field or even an integral domain, since for $i\in C(\Z/p\Z)$, $i^2+1^2 = 0$. 
+        \end{enumerate} 
+    \end{example}
+    \begin{definition}
+        We define \emph{the complex numbers} to be $\C := C(\R)$. 
+    \end{definition}
+    \begin{remark}
+        We note that $\C$ is a field and that $\Irr(i,\R) = x^2+1$ and that $[\C : \R]= 2$. 
+    \end{remark}
+    \begin{proposition}
+        Let $f: R\rightarrow S$ be a map of rings. We define 
+        \begin{gather*}
+            C(f) : C(R) \rightarrow C(S)\\
+            a+ bi_R \mapsto f(a) + f(b)i_S
+        \end{gather*}
+        This is a ring map. 
+        Moreover, the operation of complexification is functorial. I.e. the assignment
+        \begin{gather*}
+            C : \mathrm{Ring} \rightarrow \mathrm{Ring}\\
+            R\mapsto C(R)\\
+            f : R\rightarrow S \mapsto C(f)
+        \end{gather*}
+        is a covariant functor. 
+    \end{proposition}
+    \begin{proof}
+        Clearly $C(f)$ is additive and maps $1_{(C(R))}$ to $1_{C(s)}$. Let $a+bi,c+di \in C(R)$. Then 
+        \begin{align*}
+            C(f)((a+bi)(c+di)) &=c(f)(ac-bd + (ad+bc)i) = f(ac-bd) + f(ad+bc)i\\ 
+            &= f(a)f(c)-f(b)f(d)+(f(a)f(d)+f(b)f(c))i\\ 
+            &= (f(a)+f(b)i)(f(c)+f(d)i)\\ 
+            &= (C(f)(a+bi))(C(f)(c+di)).
+        \end{align*}
+        Consider ring maps $f:S\rightarrow T$, $g: R\rightarrow S$. Let $a+bi\in C(R)$ Then 
+        \begin{align*}
+            C(fg)(a+bi) &=fg(a)+fg(b)i= f(g(a))+f(g(b))i = C(f)(g(a)+g(b)i)\\ 
+            &= C(f)C(g)(a+bi).
+        \end{align*}
+    \end{proof}
